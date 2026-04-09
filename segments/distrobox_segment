@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+# distrobox_segment
+
+# Set default symbols if not already defined in config
+# Defaults should be standard symbols.
+[[ -z ${PL_SYMBOLS[distrobox]} ]] && PL_SYMBOLS[distrobox]='󰞷'
+
+# -----------------------------------------------------------------------------
+# append to prompt: distrobox container name
+# arg: $1 background color
+# arg: $2 foreground color
+function distrobox_segment {
+    if [ -n "$CONTAINER_ID" ]; then
+        local container="${CONTAINER_ID##*/}"
+        local bg_color="$1"
+        local fg_color="$2"
+        local content=" ${PL_SYMBOLS[distrobox]} $container"
+        PS1+="$(segment_end "$fg_color" "$bg_color")"
+        PS1+="$(segment_content "$fg_color" "$bg_color" "$content ")"
+        __last_color="$bg_color"
+    fi
+}
+
